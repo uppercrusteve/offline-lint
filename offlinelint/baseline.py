@@ -1,4 +1,5 @@
 """基线：把历史欠账冻起来，只让新欠账拦人（否则老仓库第一条命令就红）。"""
+
 from __future__ import annotations
 
 import json
@@ -26,7 +27,8 @@ def save(path: Path, fingerprints: list[str]) -> None:
     for fp in fingerprints:
         counts[fp] = counts.get(fp, 0) + 1
     path.write_text(
-        json.dumps({"version": VERSION, "frozen": counts}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps({"version": VERSION, "frozen": counts}, ensure_ascii=False, indent=2)
+        + "\n",
         encoding="utf-8",
     )
 

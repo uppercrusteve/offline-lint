@@ -22,20 +22,27 @@ class RuleTest(unittest.TestCase):
         return [f.code for f in engine.scan_text(rel, text, ext)]
 
     def test_mermaid_block(self):
-        self.assertEqual(self.codes("a.md", "# t\n\n```mermaid\ngraph TD;A-->B\n```\n", ".md"), ["O101"])
+        self.assertEqual(
+            self.codes("a.md", "# t\n\n```mermaid\ngraph TD;A-->B\n```\n", ".md"),
+            ["O101"],
+        )
 
     def test_mermaid_only_in_markdown(self):
         self.assertEqual(self.codes("a.py", 'md = "```mermaid"', ".py"), [])
 
     def test_renderer_url(self):
-        self.assertEqual(self.codes("a.md", "![x](https://mermaid.ink/img/abc)", ".md"), ["O102"])
+        self.assertEqual(
+            self.codes("a.md", "![x](https://mermaid.ink/img/abc)", ".md"), ["O102"]
+        )
         self.assertIn("O102", self.codes("a.md", "见 kroki.io", ".md"))
 
     def test_plain_url_not_flagged(self):
         self.assertEqual(self.codes("a.md", "见 https://example.com/x", ".md"), [])
 
     def test_network_calls(self):
-        self.assertEqual(self.codes("a.py", "import requests\nrequests.get(u)", ".py"), ["O103"])
+        self.assertEqual(
+            self.codes("a.py", "import requests\nrequests.get(u)", ".py"), ["O103"]
+        )
         self.assertEqual(self.codes("a.sh", "curl -sS $U", ".sh"), ["O103"])
         self.assertIn("O103", self.codes("a.mjs", "await fetch(u)", ".mjs"))
 
